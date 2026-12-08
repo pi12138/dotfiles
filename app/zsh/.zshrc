@@ -113,46 +113,13 @@ source "$ZSH/oh-my-zsh.sh"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 setopt no_share_history
 
-
-# export GOROOT=/usr/local/go
-export GOPATH="$HOME/.go"
-
-typeset -U path PATH
-path+=("$GOPATH/bin" "$HOME/.local/bin")
-export PATH
-
 # ==============================
-# Proxy Management Functions
+# Modular Zsh Configuration
 # ==============================
-
-# Enable terminal proxy
-proxy_on() {
-    local addr="${1:-$PROXY_ADDR}"
-    local port="${2:-${PROXY_PORT:-7890}}"
-
-    if [[ -z "$addr" ]]; then
-        echo "❌ 未指定代理地址"
-        return 1
-    fi
-
-    local proxy="http://${addr}:${port}"
-    export http_proxy="$proxy"
-    export https_proxy="$proxy"
-    export all_proxy="$proxy"
-    export ws_proxy="$proxy"
-    export wss_proxy="$proxy"
-    export HTTP_PROXY="$proxy"
-    export HTTPS_PROXY="$proxy"
-    export ALL_PROXY="$proxy"
-    export WS_PROXY="$proxy"
-    export WSS_PROXY="$proxy"
-    echo "终端代理已开启：$proxy"
-}
-
-
-# Disable terminal proxy
-function proxy_off() {
-    unset http_proxy https_proxy all_proxy ws_proxy wss_proxy
-    unset HTTP_PROXY HTTPS_PROXY ALL_PROXY WS_PROXY WSS_PROXY
-    echo "终端代理已关闭。"
-}
+# 按固定顺序加载 ~/.config/zsh/ 下的模块；
+# local.zsh 不纳入 Git 跟踪，用于存放本机私有变量（如 PROXY_ADDR）或机器专属覆盖。
+_zsh_conf_dir="$HOME/.config/zsh"
+for _conf in env tools aliases functions local; do
+    [[ -r "$_zsh_conf_dir/${_conf}.zsh" ]] && source "$_zsh_conf_dir/${_conf}.zsh"
+done
+unset _zsh_conf_dir _conf

@@ -1,0 +1,27 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor swap / backup files
+*.swp
+*.swo
+*.swn
+*~
+*.bak
+*.orig
+
+# Local / private configs (防误提交兜底)
+local.zsh
+*.local
+*.local.*
+.env
+.env.*
+*.secret
+
+# App runtime artifacts (防止误折叠或本地生成物污染仓库)
+app/nvim/.config/nvim/lazy-lock.json
+app/rime/.config/ibus/rime/build/
+app/rime/.config/ibus/rime/*.userdb/
+app/rime/.config/ibus/rime/installation.yaml
+app/rime/.config/ibus/rime/user.yaml

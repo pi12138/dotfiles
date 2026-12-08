@@ -1,0 +1,7 @@
+--dir=app
+--target=~
+--no-folding
+--verbose=1
+--ignore \.DS_Store$
+--ignore \.sw[a-p]$
+--ignore (^|/)README\.md$
